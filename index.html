@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon appel de stage – guide interactif</title>
+<style>
+:root{--navy:#17365d;--blue:#2457a7;--pale:#edf4ff;--green:#167b55;--ink:#172b45;--muted:#5e6d80;--line:#d8e1eb;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:22px max(18px,calc((100% - 1050px)/2))}
+header h1{font-size:clamp(25px,4vw,36px);margin:0}header p{margin:5px 0 0;color:#e0eaf7;font-size:17px}
+main{max-width:1050px;margin:22px auto;padding:0 16px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);margin-bottom:18px;box-shadow:0 4px 16px #17365d0b}
+h2{font-size:23px;margin:0 0 12px}h3{font-size:19px;margin:16px 0 8px}
+p{margin:8px 0}.muted{color:var(--muted);font-size:15px}
+button,input,textarea,select{font:inherit}button{border:0;border-radius:10px;padding:13px 18px;font-weight:700;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#e8eef6;color:#233b5c}button.green{background:var(--green)}button.red{background:#faeaea;color:#963434}
+button:focus,input:focus,textarea:focus,select:focus{outline:3px solid #f2c14e;outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#previewBox{background:#f7faff;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);margin-top:16px}
+.speaker{display:inline-block;background:#e6edf7;color:#28456b;padding:5px 11px;border-radius:30px;font-size:14px;font-weight:750}
+.speech{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0;font-size:clamp(19px,2.4vw,23px);white-space:pre-wrap}
+.choiceBtn{display:block;width:100%;text-align:left;margin:10px 0;padding:16px 18px;background:#eaf1fb;color:#18365d;border:2px solid #d5e2f4;font-size:18px}
+.choiceBtn:hover{background:#dce9fb}.stepcount{font-size:14px;color:var(--muted);margin-top:8px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:750;color:var(--blue);padding:8px 0}
+label{display:block;font-weight:700;font-size:15px;margin:12px 0 5px}
+input,textarea,select{width:100%;border:1px solid #bdc9d8;border-radius:9px;padding:11px;background:white;color:var(--ink)}
+textarea{min-height:90px}
+.editorgrid{display:grid;grid-template-columns: minmax(220px, .8fr) minmax(0,1.4fr);gap:18px}
+#nodeList{display:flex;flex-direction:column;gap:7px;max-height:360px;overflow:auto}
+.nodeChoice{width:100%;text-align:left;background:#f4f7fb;color:var(--ink);border:1px solid var(--line);padding:10px;font-size:15px}
+.nodeChoice.active{border:2px solid var(--blue);background:var(--pale)}
+.branch{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#fafcff}
+.small{font-size:13px}.hidden{display:none!important}
+.qrgrid{display:grid;grid-template-columns:1fr 170px;gap:18px;align-items:center}
+#qr{width:160px;height:160px;object-fit:contain;background:white;border:1px solid var(--line);padding:6px;border-radius:8px}
+footer{max-width:1050px;margin:0 auto 30px;padding:0 16px;color:var(--muted);font-size:13px}
+@media(max-width:700px){.editorgrid,.qrgrid{grid-template-columns:1fr}#qr{width:145px;height:145px}}
+</style></head>
+<body>
+<header><h1>☎ Mon appel de stage</h1><p>Un guide simple pour savoir quoi dire et comment répondre à l’entreprise.</p></header>
+<main>
+<section class="panel">
+<h2>1. Je prépare mon appel</h2>
+<p>Installe-toi au calme. Garde ton calendrier et de quoi écrire près de toi.</p>
+<div class="actions"><button class="green" id="startPreview">▶ Commencer mon appel</button><button class="secondary" id="restartPreview">↺ Recommencer</button></div>
+<div id="previewBox" aria-live="polite"><p class="muted">Clique sur « Commencer mon appel ». Lis la phrase, puis choisis la réponse qui correspond à ce que dit l’entreprise.</p></div>
+</section>
+<section class="panel">
+<h2>2. Les bons réflexes</h2>
+<ul>
+<li>Je parle lentement et assez fort.</li><li>Je reste poli et j’écoute sans couper la parole.</li>
+<li>Je note le nom de la personne, les dates et les informations importantes.</li>
+<li>Je remercie toujours mon interlocuteur, même en cas de refus.</li>
+</ul>
+</section>
+<section class="panel">
+<h2>3. Retrouver ce guide facilement</h2>
+<p class="muted">Pour créer un QR code qui fonctionne sur les téléphones
+ des élèves, il faut d’abord publier ce fichier sur un espace accessible
+ (ENT, site du lycée ou espace web partagé).</p>
+<label for="publicUrl">Adresse web du guide (à compléter après publication)</label>
+<input id="publicUrl" type="url" placeholder="https://...">
+<div class="actions"><button id="makeQr">Créer le QR code</button><button class="secondary" id="copyUrl">Copier l’adresse</button></div>
+<div class="qrgrid"><p id="qrHelp" class="muted">Après avoir collé 
+l’adresse publique, clique sur « Créer le QR code ». Les élèves pourront
+ scanner le code pour ouvrir directement le guide.</p><img id="qr" alt="QR code de l'adresse du guide" class="hidden"></div>
+</section>
+<details id="espace-enseignant" class="panel" style="display: none !important;">
+<summary>⚙ Espace enseignant – modifier le script</summary>
+<p class="muted">Tu peux modifier les phrases, ajouter des étapes et 
+personnaliser les réponses. Les changements sont enregistrés dans ce 
+navigateur. Pense à exporter une sauvegarde pour les conserver.</p>
+<div class="editorgrid">
+<div><h3>Étapes du script</h3><div id="nodeList"><button class="nodeChoice active">Début de l’appel<br><span class="small">Élève · 6 réponse(s)</span></button><button class="nodeChoice">Entreprise intéressée<br><span class="small">Entreprise · 1 réponse(s)</span></button><button class="nodeChoice">Refus : pas de stagiaire<br><span class="small">Entreprise · 2 réponse(s)</span></button><button class="nodeChoice">Refus : stagiaire déjà accueilli<br><span class="small">Entreprise · 2 réponse(s)</span></button><button class="nodeChoice">Demande de mail<br><span class="small">Entreprise · 1 réponse(s)</span></button><button class="nodeChoice">Rappel ultérieur<br><span class="small">Entreprise · 1 réponse(s)</span></button><button class="nodeChoice">Demande de renseignements<br><span class="small">Entreprise · 1 réponse(s)</span></button><button class="nodeChoice">Coordonnées et démarches<br><span class="small">Élève · 1 réponse(s)</span></button><button class="nodeChoice">Demander une piste<br><span class="small">Élève · 2 réponse(s)</span></button><button class="nodeChoice">Fin polie<br><span class="small">Élève · 0 réponse(s)</span></button><button class="nodeChoice">Obtenir l’adresse mail<br><span class="small">Élève · 2 réponse(s)</span></button><button class="nodeChoice">Fixer le rappel<br><span class="small">Élève · 1 réponse(s)</span></button><button class="nodeChoice">Présenter son stage<br><span class="small">Élève · 3 réponse(s)</span></button><button class="nodeChoice">Fin : entreprise intéressée<br><span class="small">Élève · 0 réponse(s)</span></button><button class="nodeChoice">Noter le contact<br><span class="small">Élève · 1 réponse(s)</span></button><button class="nodeChoice">Envoyer le mail<br><span class="small">Élève · 2 réponse(s)</span></button><button class="nodeChoice">Consulter le site<br><span class="small">Élève · 0 réponse(s)</span></button><button class="nodeChoice">Confirmer le rappel<br><span class="small">Élève · 0 réponse(s)</span></button><button class="nodeChoice">Nouvelle étape<br><span class="small">Élève · 1 réponse(s)</span></button></div><div class="actions"><button id="addNodeBtn">＋ Ajouter une étape</button></div></div>
+<div><h3>Modifier l’étape</h3>
+<label for="nodeTitle">Titre</label><input id="nodeTitle" value="Début de l’appel">
+<label for="speaker">Qui parle ?</label><select id="speaker"><option selected="selected">Élève</option><option>Entreprise</option><option>Narrateur</option></select>
+<label for="nodeText">Phrase affichée</label><textarea id="nodeText">Bonjour
+ Monsieur / Madame, je m’appelle … Je suis en formation en … au Lycée 
+Ampère de Josselin. Excusez-moi de vous déranger, je recherche un stage 
+du … au … Est-ce que votre entreprise pourrait accueillir un stagiaire 
+pendant cette période ?</textarea>
+<div class="actions"><button id="updateNodeBtn">Appliquer</button><button class="red" id="deleteNodeBtn">Supprimer</button></div>
+<h3>Réponses et étapes suivantes</h3><div id="branches"><div class="branch"><label>Réponse 1</label><input data-label="0" value="Oui, cela pourrait être possible."><label>Étape suivante</label><select data-target="0"><option value="n1">Début de l’appel</option><option value="n2" selected="selected">Entreprise intéressée</option><option value="n3">Refus : pas de stagiaire</option><option value="n4">Refus : stagiaire déjà accueilli</option><option value="n5">Demande de mail</option><option value="n6">Rappel ultérieur</option><option value="n7">Demande de renseignements</option><option value="n8">Coordonnées et démarches</option><option value="n9">Demander une piste</option><option value="n10">Fin polie</option><option value="n11">Obtenir l’adresse mail</option><option value="n12">Fixer le rappel</option><option value="n13">Présenter son stage</option><option value="n14">Fin : entreprise intéressée</option><option value="n15">Noter le contact</option><option value="n16">Envoyer le mail</option><option value="n17">Consulter le site</option><option value="n18">Confirmer le rappel</option><option value="node_1797590030418">Nouvelle étape</option></select><button class="red small" data-remove="0" style="margin-top:8px">Supprimer cette réponse</button></div><div class="branch"><label>Réponse 2</label><input data-label="1" value="Je ne prends pas de stagiaire."><label>Étape suivante</label><select data-target="1"><option value="n1">Début de l’appel</option><option value="n2">Entreprise intéressée</option><option value="n3" selected="selected">Refus : pas de stagiaire</option><option value="n4">Refus : stagiaire déjà accueilli</option><option value="n5">Demande de mail</option><option value="n6">Rappel ultérieur</option><option value="n7">Demande de renseignements</option><option value="n8">Coordonnées et démarches</option><option value="n9">Demander une piste</option><option value="n10">Fin polie</option><option value="n11">Obtenir l’adresse mail</option><option value="n12">Fixer le rappel</option><option value="n13">Présenter son stage</option><option value="n14">Fin : entreprise intéressée</option><option value="n15">Noter le contact</option><option value="n16">Envoyer le mail</option><option value="n17">Consulter le site</option><option value="n18">Confirmer le rappel</option><option value="node_1797590030418">Nouvelle étape</option></select><button class="red small" data-remove="1" style="margin-top:8px">Supprimer cette réponse</button></div><div class="branch"><label>Réponse 3</label><input data-label="2" value="J’ai déjà un stagiaire."><label>Étape suivante</label><select data-target="2"><option value="n1">Début de l’appel</option><option value="n2">Entreprise intéressée</option><option value="n3">Refus : pas de stagiaire</option><option value="n4" selected="selected">Refus : stagiaire déjà accueilli</option><option value="n5">Demande de mail</option><option value="n6">Rappel ultérieur</option><option value="n7">Demande de renseignements</option><option value="n8">Coordonnées et démarches</option><option value="n9">Demander une piste</option><option value="n10">Fin polie</option><option value="n11">Obtenir l’adresse mail</option><option value="n12">Fixer le rappel</option><option value="n13">Présenter son stage</option><option value="n14">Fin : entreprise intéressée</option><option value="n15">Noter le contact</option><option value="n16">Envoyer le mail</option><option value="n17">Consulter le site</option><option value="n18">Confirmer le rappel</option><option value="node_1797590030418">Nouvelle étape</option></select><button class="red small" data-remove="2" style="margin-top:8px">Supprimer cette réponse</button></div><div class="branch"><label>Réponse 4</label><input data-label="3" value="Envoyez-moi un mail avec vos coordonnées et les dates."><label>Étape suivante</label><select data-target="3"><option value="n1">Début de l’appel</option><option value="n2">Entreprise intéressée</option><option value="n3">Refus : pas de stagiaire</option><option value="n4">Refus : stagiaire déjà accueilli</option><option value="n5" selected="selected">Demande de mail</option><option value="n6">Rappel ultérieur</option><option value="n7">Demande de renseignements</option><option value="n8">Coordonnées et démarches</option><option value="n9">Demander une piste</option><option value="n10">Fin polie</option><option value="n11">Obtenir l’adresse mail</option><option value="n12">Fixer le rappel</option><option value="n13">Présenter son stage</option><option value="n14">Fin : entreprise intéressée</option><option value="n15">Noter le contact</option><option value="n16">Envoyer le mail</option><option value="n17">Consulter le site</option><option value="n18">Confirmer le rappel</option><option value="node_1797590030418">Nouvelle étape</option></select><button class="red small" data-remove="3" style="margin-top:8px">Supprimer cette réponse</button></div><div class="branch"><label>Réponse 5</label><input data-label="4" value="Rappelez plus tard, je suis occupé."><label>Étape suivante</label><select data-target="4"><option value="n1">Début de l’appel</option><option value="n2">Entreprise intéressée</option><option value="n3">Refus : pas de stagiaire</option><option value="n4">Refus : stagiaire déjà accueilli</option><option value="n5">Demande de mail</option><option value="n6" selected="selected">Rappel ultérieur</option><option value="n7">Demande de renseignements</option><option value="n8">Coordonnées et démarches</option><option value="n9">Demander une piste</option><option value="n10">Fin polie</option><option value="n11">Obtenir l’adresse mail</option><option value="n12">Fixer le rappel</option><option value="n13">Présenter son stage</option><option value="n14">Fin : entreprise intéressée</option><option value="n15">Noter le contact</option><option value="n16">Envoyer le mail</option><option value="n17">Consulter le site</option><option value="n18">Confirmer le rappel</option><option value="node_1797590030418">Nouvelle étape</option></select><button class="red small" data-remove="4" style="margin-top:8px">Supprimer cette réponse</button></div><div class="branch"><label>Réponse 6</label><input data-label="5" value="Donnez-moi plus de renseignements."><label>Étape suivante</label><select data-target="5"><option value="n1">Début de l’appel</option><option value="n2">Entreprise intéressée</option><option value="n3">Refus : pas de stagiaire</option><option value="n4">Refus : stagiaire déjà accueilli</option><option value="n5">Demande de mail</option><option value="n6">Rappel ultérieur</option><option value="n7" selected="selected">Demande de renseignements</option><option value="n8">Coordonnées et démarches</option><option value="n9">Demander une piste</option><option value="n10">Fin polie</option><option value="n11">Obtenir l’adresse mail</option><option value="n12">Fixer le rappel</option><option value="n13">Présenter son stage</option><option value="n14">Fin : entreprise intéressée</option><option value="n15">Noter le contact</option><option value="n16">Envoyer le mail</option><option value="n17">Consulter le site</option><option value="n18">Confirmer le rappel</option><option value="node_1797590030418">Nouvelle étape</option></select><button class="red small" data-remove="5" style="margin-top:8px">Supprimer cette réponse</button></div></div>
+<div class="branch"><label for="newAnswer">Nouvelle réponse entendue</label><input id="newAnswer" placeholder="Ex. : Envoyez-moi un mail">
+<label for="newTarget">Étape suivante</label><select id="newTarget"><option value="n1" selected="selected">Début de l’appel</option><option value="n2">Entreprise intéressée</option><option value="n3">Refus : pas de stagiaire</option><option value="n4">Refus : stagiaire déjà accueilli</option><option value="n5">Demande de mail</option><option value="n6">Rappel ultérieur</option><option value="n7">Demande de renseignements</option><option value="n8">Coordonnées et démarches</option><option value="n9">Demander une piste</option><option value="n10">Fin polie</option><option value="n11">Obtenir l’adresse mail</option><option value="n12">Fixer le rappel</option><option value="n13">Présenter son stage</option><option value="n14">Fin : entreprise intéressée</option><option value="n15">Noter le contact</option><option value="n16">Envoyer le mail</option><option value="n17">Consulter le site</option><option value="n18">Confirmer le rappel</option><option value="node_1797590030418">Nouvelle étape</option></select>
+<div class="actions"><button class="green" id="addBranchBtn">Ajouter la réponse</button></div></div>
+</div></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+<h3>Enregistrer ou transférer le script</h3>
+<div class="actions"><button class="green" id="saveBtn">✓ Enregistrer</button><button class="secondary" id="exportBtn">Exporter une sauvegarde</button><button class="secondary" id="importBtn">Importer une sauvegarde</button><button class="secondary" id="newBtn">Nouveau script</button><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div>
+<p class="muted" id="saveStatus">✓ Enregistré sur cet ordinateur.</p>
+</details>
+</main>
+<footer>Guide interactif de préparation aux appels pour la recherche de stage.</footer>
+<script>
+const starter={
+ name:'Recherche de stage – Lycée Ampère',
+ start:'n1',
+ nodes:[
+  {id:'n1',title:'Début de l’appel',speaker:'Élève',text:'Bonjour Monsieur / Madame, je m’appelle … Je suis en formation en … au Lycée Ampère de Josselin. Excusez-moi de vous déranger, je recherche un stage du … au … Est-ce que votre entreprise pourrait accueillir un stagiaire pendant cette période ?',branches:[
+   {label:'Oui, cela pourrait être possible.',target:'n2'},
+   {label:'Je ne prends pas de stagiaire.',target:'n3'},
+   {label:'J’ai déjà un stagiaire.',target:'n4'},
+   {label:'Envoyez-moi un mail avec vos coordonnées et les dates.',target:'n5'},
+   {label:'Rappelez plus tard, je suis occupé.',target:'n6'},
+   {label:'Donnez-moi plus de renseignements.',target:'n7'}]},
+  {id:'n2',title:'Entreprise intéressée',speaker:'Entreprise',text:'Oui, cela pourrait nous intéresser. Quelles sont les dates exactes ?',branches:[{label:'Donner les dates et demander la marche à suivre.',target:'n8'}]},
+  {id:'n3',title:'Refus : pas de stagiaire',speaker:'Entreprise',text:'Désolé, nous ne prenons pas de stagiaires.',branches:[{label:'Demander si une autre entreprise est conseillée.',target:'n9'},{label:'Remercier et terminer.',target:'n10'}]},
+  {id:'n4',title:'Refus : stagiaire déjà accueilli',speaker:'Entreprise',text:'Nous avons déjà un stagiaire sur cette période.',branches:[{label:'Demander une autre période ou un contact.',target:'n9'},{label:'Remercier et terminer.',target:'n10'}]},
+  {id:'n5',title:'Demande de mail',speaker:'Entreprise',text:'Envoyez-moi un mail avec vos coordonnées et les dates.',branches:[{label:'Demander l’adresse mail.',target:'n11'}]},
+  {id:'n6',title:'Rappel ultérieur',speaker:'Entreprise',text:'Je suis occupé, rappelez plus tard.',branches:[{label:'Demander un jour et une heure précis.',target:'n12'}]},
+  {id:'n7',title:'Demande de renseignements',speaker:'Entreprise',text:'Pouvez-vous me donner plus de renseignements ?',branches:[{label:'Présenter la formation et le stage.',target:'n13'}]},
+  {id:'n8',title:'Coordonnées et démarches',speaker:'Élève',text:'Merci beaucoup. Pourriez-vous me donner votre nom et vos coordonnées ? À qui dois-je adresser la convention de stage ?',branches:[{label:'L’entreprise donne ses coordonnées.',target:'n14'}]},
+  {id:'n9',title:'Demander une piste',speaker:'Élève',text:'Je comprends. Connaîtriez-vous une autre entreprise qui pourrait accueillir un stagiaire ?',branches:[{label:'L’entreprise donne un contact.',target:'n15'},{label:'Aucune piste : remercier.',target:'n10'}]},
+  {id:'n10',title:'Fin polie',speaker:'Élève',text:'Merci d’avoir pris le temps de me répondre. Je vous souhaite une bonne journée. Au revoir !',branches:[]},
+  {id:'n11',title:'Obtenir l’adresse mail',speaker:'Élève',text:'Bien sûr. Pourriez-vous me communiquer l’adresse mail à laquelle je dois envoyer ma demande ?',branches:[{label:'L’entreprise donne son adresse.',target:'n16'},{label:'Adresse disponible sur le site.',target:'n17'}]},
+  {id:'n12',title:'Fixer le rappel',speaker:'Élève',text:'Bien sûr. À quel jour et à quelle heure pourrais-je vous rappeler ?',branches:[{label:'Un rendez-vous téléphonique est fixé.',target:'n18'}]},
+  {id:'n13',title:'Présenter son stage',speaker:'Élève',text:'Je suis en formation en … au Lycée Ampère de Josselin. Je recherche un stage du … au … pour découvrir le métier de … et participer à des activités adaptées à mon niveau, sous votre encadrement.',branches:[{label:'L’entreprise est intéressée.',target:'n8'},{label:'L’entreprise demande un mail.',target:'n11'},{label:'L’entreprise refuse.',target:'n10'}]},
+  {id:'n14',title:'Fin : entreprise intéressée',speaker:'Élève',text:'Merci beaucoup pour votre accueil. Je vous envoie les documents nécessaires rapidement. Bonne journée et au revoir !',branches:[]},
+  {id:'n15',title:'Noter le contact',speaker:'Élève',text:'Merci pour cette information. Pourriez-vous me donner le nom ou les coordonnées de cette entreprise ?',branches:[{label:'Prendre congé.',target:'n10'}]},
+  {id:'n16',title:'Envoyer le mail',speaker:'Élève',text:'Merci beaucoup. Je vous envoie ma demande rapidement. Puis-je vous rappeler dans quelques jours pour savoir si vous avez pu l’étudier ?',branches:[{label:'Oui, rappeler.',target:'n18'},{label:'L’entreprise recontactera l’élève.',target:'n10'}]},
+  {id:'n17',title:'Consulter le site',speaker:'Élève',text:'Très bien, je vais consulter votre site et vous envoyer ma demande. Merci pour votre disponibilité. Bonne journée !',branches:[]},
+  {id:'n18',title:'Confirmer le rappel',speaker:'Élève',text:'Très bien, je note le rendez-vous et je vous rappellerai à ce moment-là. Merci beaucoup. Bonne journée !',branches:[]}
+ ]};
+const STORAGE_KEY='ampere_phone_script_student_v2';
+let data=loadData(), selected=data.start;
+function loadData(){try{const x=localStorage.getItem(STORAGE_KEY);return x?JSON.parse(x):structuredClone(starter)}catch(e){return structuredClone(starter)}}
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));document.getElementById('saveStatus').textContent='✓ Enregistré sur cet ordinateur.'}catch(e){document.getElementById('saveStatus').textContent='Sauvegarde indisponible : exporte une copie.'}}
+function node(id){return data.nodes.find(n=>n.id===id)}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPreview(id){
+ const box=document.getElementById('previewBox'),n=node(id); if(!n){box.textContent='Étape introuvable.';return}
+ box.innerHTML=`<span class="speaker">${safe(n.speaker)}</span><h3>${safe(n.title)}</h3><div class="speech">${safe(n.text)}</div><strong>Que répond l’entreprise ? Choisis la réponse qui correspond :</strong><div id="previewChoices"></div><div class="stepcount">Tu peux recommencer à tout moment avec le bouton « Recommencer ».</div>`;
+ const choices=box.querySelector('#previewChoices');
+ if(!n.branches.length){choices.innerHTML='<p><strong>Fin de cette étape.</strong> Pense à remercier ton interlocuteur.</p>'}
+ else n.branches.forEach(b=>{const btn=document.createElement('button');btn.className='choiceBtn';btn.textContent=b.label;btn.onclick=()=>showPreview(b.target);choices.appendChild(btn)});
+}
+document.getElementById('startPreview').onclick=()=>showPreview(data.start);
+document.getElementById('restartPreview').onclick=()=>showPreview(data.start);
+function render(){
+ const list=document.getElementById('nodeList');list.innerHTML='';
+ data.nodes.forEach(n=>{const b=document.createElement('button');b.className='nodeChoice'+(n.id===selected?' active':'');b.innerHTML=`${safe(n.title)}<br><span class="small">${safe(n.speaker)} · ${n.branches.length} réponse(s)</span>`;b.onclick=()=>{selected=n.id;render()};list.appendChild(b)});
+ const n=node(selected);if(!n)return;
+ document.getElementById('nodeTitle').value=n.title;document.getElementById('speaker').value=n.speaker;document.getElementById('nodeText').value=n.text;
+ const target=document.getElementById('newTarget');target.innerHTML=data.nodes.map(x=>`<option value="${safe(x.id)}">${safe(x.title)}</option>`).join('');
+ const branches=document.getElementById('branches');branches.innerHTML='';
+ n.branches.forEach((br,i)=>{const div=document.createElement('div');div.className='branch';div.innerHTML=`<label>Réponse ${i+1}</label><input data-label="${i}" value="${safe(br.label)}"><label>Étape suivante</label><select data-target="${i}">${data.nodes.map(x=>`<option value="${safe(x.id)}" ${x.id===br.target?'selected':''}>${safe(x.title)}</option>`).join('')}</select><button class="red small" data-remove="${i}" style="margin-top:8px">Supprimer cette réponse</button>`;branches.appendChild(div)});
+ branches.querySelectorAll('[data-label]').forEach(el=>el.onchange=()=>{n.branches[+el.dataset.label].label=el.value;persist()});
+ branches.querySelectorAll('[data-target]').forEach(el=>el.onchange=()=>{n.branches[+el.dataset.target].target=el.value;persist()});
+ branches.querySelectorAll('[data-remove]').forEach(el=>el.onclick=()=>{n.branches.splice(+el.dataset.remove,1);persist();render()});
+}
+document.getElementById('updateNodeBtn').onclick=()=>{const n=node(selected);n.title=document.getElementById('nodeTitle').value.trim()||'Étape sans titre';n.speaker=document.getElementById('speaker').value;n.text=document.getElementById('nodeText').value;persist();render()};
+document.getElementById('addBranchBtn').onclick=()=>{const n=node(selected),label=document.getElementById('newAnswer').value.trim(),target=document.getElementById('newTarget').value;if(!label)return alert('Écris d’abord la réponse.');n.branches.push({label,target});document.getElementById('newAnswer').value='';persist();render()};
+document.getElementById('addNodeBtn').onclick=()=>{const id='node_'+Date.now();data.nodes.push({id,title:'Nouvelle étape',speaker:'Élève',text:'Écris ici la phrase à prononcer.',branches:[]});selected=id;persist();render()};
+document.getElementById('deleteNodeBtn').onclick=()=>{if(selected===data.start)return alert('Tu ne peux pas supprimer le début du script.');if(!confirm('Supprimer cette étape ?'))return;data.nodes=data.nodes.filter(n=>n.id!==selected);data.nodes.forEach(n=>n.branches=n.branches.filter(b=>b.target!==selected));selected=data.start;persist();render()};
+document.getElementById('saveBtn').onclick=()=>{persist();alert('Script enregistré dans ce navigateur. Exporte aussi une sauvegarde pour le conserver.')};
+document.getElementById('newBtn').onclick=()=>{if(!confirm('Créer un nouveau script ? Exporte le script actuel si tu veux le garder.'))return;data={name:'Nouveau script',start:'n1',nodes:[{id:'n1',title:'Début de l’appel',speaker:'Élève',text:'Bonjour…',branches:[]}]};selected='n1';persist();render()};
+document.getElementById('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='script-telephonique.json';a.click();URL.revokeObjectURL(url)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.nodes||!Array.isArray(d.nodes)||!d.start||!d.nodes.some(n=>n.id===d.start))throw Error();data=d;selected=data.start;persist();render();alert('Script importé.')}catch(err){alert('Fichier invalide.')}e.target.value=''};
+document.getElementById('makeQr').onclick=()=>{const u=document.getElementById('publicUrl').value.trim();if(!/^https?:\/\//i.test(u)){alert('Colle d’abord une adresse web publique commençant par https:// ou http://');return}const img=document.getElementById('qr');img.src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(u);img.classList.remove('hidden');document.getElementById('qrHelp').textContent='Scanne ce code avec l’appareil photo du téléphone pour ouvrir le guide.'};
+document.getElementById('copyUrl').onclick=async()=>{const u=document.getElementById('publicUrl').value.trim();if(!u){alert('Ajoute d’abord une adresse.');return}try{await navigator.clipboard.writeText(u);alert('Adresse copiée.')}catch(e){alert('Sélectionne et copie l’adresse dans le champ.')}};
+render();persist();
+</script>
+<script>
+  alert("Adresse lue : " +window.location.href);
+  if (window.location.href.includes('eleve')) {
+     const bloc = document.getElementById('espace-enseignant');
+     if (bloc){
+       bloc.style.setProperty('display', 'none', 'important');
+    }
+  }
+</script>
+</body></html>
